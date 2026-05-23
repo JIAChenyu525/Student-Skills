@@ -237,12 +237,6 @@ Student Skills 是一个社区驱动的项目，我们非常欢迎来自不同�
 
 ---
 
-## 致谢
-
-本项目使用 [Claude Code](https://claude.ai/code) 构建。所有技能的 SKILL.md 文件、参考资料和 Python 脚本均由 AI 辅助生成并经过人工审阅和测试。
-
----
-
 <div align="center">
 
 **如果这个项目对你有帮助，请给我们一个 Star**
