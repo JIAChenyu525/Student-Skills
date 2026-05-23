@@ -1,0 +1,219 @@
+{
+  "cover": {
+    "school": "XX大学",
+    "type": "本科毕业设计（论文）",
+    "title": "基于深度学习的图像分类方法研究",
+    "college": "计算机科学与技术学院",
+    "major": "计算机科学与技术",
+    "author": "张三",
+    "student_id": "2022010001",
+    "advisor": "李教授",
+    "date": "2026年5月"
+  },
+  "abstract_cn": {
+    "content": "随着人工智能技术的快速发展，深度学习在图像分类领域取得了显著成果。本文研究了基于卷积神经网络的图像分类方法，对比分析了 ResNet、VGG、EfficientNet 等主流模型在 CIFAR-10 数据集上的性能表现。实验结果表明，经过数据增强和学习率优化后，EfficientNet-B0 在测试集上达到了 95.3% 的准确率，同时参数量仅为 ResNet-50 的 1/5。本文还探讨了迁移学习在小样本场景下的应用效果，为实际工程部署提供了参考。",
+    "keywords": "深度学习；图像分类；卷积神经网络；迁移学习；EfficientNet"
+  },
+  "abstract_en": {
+    "content": "With the rapid development of artificial intelligence, deep learning has achieved remarkable results in image classification. This paper investigates convolutional neural network-based image classification methods and compares the performance of ResNet, VGG, and EfficientNet on the CIFAR-10 dataset. Experimental results show that EfficientNet-B0 achieves 95.3% accuracy on the test set with only 1/5 of ResNet-50's parameters after data augmentation and learning rate optimization. The paper also explores transfer learning applications in few-shot scenarios.",
+    "keywords": "Deep Learning; Image Classification; Convolutional Neural Network; Transfer Learning; EfficientNet"
+  },
+  "chapters": [
+    {
+      "title": "第1章 绪论",
+      "sections": [
+        {
+          "title": "1.1 研究背景与意义",
+          "content": [
+            {
+              "type": "text",
+              "text": "图像分类是计算机视觉领域最基础的任务之一，其目标是将输入图像分配到预定义的类别中。近年来，随着深度学习技术的快速发展，基于卷积神经网络（CNN）的图像分类方法在各类基准数据集上不断刷新记录，已经超越了传统手工特征方法的性能上限。"
+            },
+            {
+              "type": "text",
+              "text": "在实际应用中，图像分类技术被广泛应用于医疗影像诊断、自动驾驶、工业质检、安防监控等领域。然而，不同应用场景对模型的精度、速度和参数量有着不同的需求。因此，研究如何在保证分类精度的前提下降低模型复杂度，具有重要的理论意义和工程价值。"
+            }
+          ]
+        },
+        {
+          "title": "1.2 国内外研究现状",
+          "content": [
+            {
+              "type": "text",
+              "text": "2012 年，Krizhevsky 等人提出的 AlexNet 在 ImageNet 大规模图像识别挑战赛中取得了突破性成绩，开启了深度学习在计算机视觉领域应用的新篇章。此后，VGGNet、GoogLeNet、ResNet 等经典网络结构相继被提出，网络深度从几层发展到上百层。"
+            },
+            {
+              "type": "figure",
+              "path": "figures/research_timeline.png",
+              "caption": "图 1-1 深度学习图像分类模型发展时间线",
+              "width": 5
+            },
+            {
+              "type": "text",
+              "text": "2015 年，He 等人提出的 ResNet 通过引入残差连接解决了深层网络的梯度消失问题，使得训练超过 100 层的网络成为可能。2019 年，Tan 等人提出的 EfficientNet 通过复合缩放策略在精度和效率之间取得了更好的平衡。2020 年以后，Vision Transformer（ViT）开始挑战 CNN 在图像分类领域的主导地位。"
+            }
+          ]
+        },
+        {
+          "title": "1.3 研究内容与方法",
+          "content": [
+            {
+              "type": "text",
+              "text": "本文的主要研究内容包括：（1）对比分析 ResNet、VGG、EfficientNet 等主流模型在标准数据集上的分类性能；（2）研究数据增强、学习率调度等训练策略对模型性能的影响；（3）探索迁移学习在小样本分类场景下的应用效果。"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "第2章 相关理论与技术",
+      "sections": [
+        {
+          "title": "2.1 卷积神经网络基础",
+          "content": [
+            {
+              "type": "text",
+              "text": "卷积神经网络（Convolutional Neural Network, CNN）是一类专门用于处理具有网格结构数据的深度学习模型。其核心思想是通过卷积运算提取图像的局部特征，并通过多层堆叠实现从低级边缘特征到高级语义特征的逐层抽象。一个典型的 CNN 由卷积层、池化层和全连接层组成。"
+            },
+            {
+              "type": "formula",
+              "formula": "y(i,j) = Σ_m Σ_n x(i+m, j+n) · w(m,n) + b",
+              "label": "2-1"
+            },
+            {
+              "type": "text",
+              "text": "式（2-1）中，x 为输入特征图，w 为卷积核权重，b 为偏置项，y 为输出特征图。卷积运算的两个关键超参数是卷积核大小和步幅，它们共同决定了输出特征图的尺寸。"
+            }
+          ]
+        },
+        {
+          "title": "2.2 残差学习",
+          "content": [
+            {
+              "type": "text",
+              "text": "ResNet 的核心创新在于引入了残差连接（Residual Connection）。传统的网络层需要学习目标映射 H(x)，而残差网络让层去学习残差函数 F(x) = H(x) - x，使得网络只需要学习输入与输出之间的差异部分。这一设计有效缓解了深层网络的梯度消失和退化问题。"
+            },
+            {
+              "type": "figure",
+              "path": "figures/residual_block.png",
+              "caption": "图 2-1 残差连接结构示意图",
+              "width": 3.5
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "第3章 实验与分析",
+      "sections": [
+        {
+          "title": "3.1 实验环境与数据集",
+          "content": [
+            {
+              "type": "text",
+              "text": "实验在以下环境中进行：操作系统 Ubuntu 22.04，GPU 为 NVIDIA RTX 3090（24GB 显存），深度学习框架 PyTorch 2.0。数据集选用 CIFAR-10，包含 10 个类别共 60000 张 32×32 彩色图像，其中训练集 50000 张，测试集 10000 张。"
+            },
+            {
+              "type": "table",
+              "caption": "表 3-1 实验环境配置",
+              "headers": ["项目", "配置"],
+              "rows": [
+                ["操作系统", "Ubuntu 22.04 LTS"],
+                ["GPU", "NVIDIA RTX 3090 24GB"],
+                ["深度学习框架", "PyTorch 2.0.1"],
+                ["Python版本", "3.10.12"],
+                ["CUDA版本", "11.8"]
+              ]
+            }
+          ]
+        },
+        {
+          "title": "3.2 模型对比实验",
+          "content": [
+            {
+              "type": "text",
+              "text": "为了评估不同网络结构的分类性能，本文在相同的训练设置下对比了 VGG-16、ResNet-50 和 EfficientNet-B0 三个模型。所有模型均采用 ImageNet 预训练权重进行初始化，使用 SGD 优化器，初始学习率为 0.01，训练 100 个 epoch。"
+            },
+            {
+              "type": "table",
+              "caption": "表 3-2 不同模型在 CIFAR-10 上的分类结果",
+              "headers": ["模型", "参数量/M", "测试准确率/%", "推理时间/ms"],
+              "rows": [
+                ["VGG-16", "138.4", "93.2", "8.5"],
+                ["ResNet-50", "25.6", "94.8", "5.2"],
+                ["EfficientNet-B0", "5.3", "95.3", "3.1"]
+              ]
+            },
+            {
+              "type": "figure",
+              "path": "figures/model_comparison.png",
+              "caption": "图 3-1 三个模型的训练曲线对比",
+              "width": 5
+            },
+            {
+              "type": "text",
+              "text": "从表 3-2 可以看出，EfficientNet-B0 在参数量仅为 ResNet-50 的 1/5 的情况下，测试准确率反而高出 0.5 个百分点。这说明 EfficientNet 的复合缩放策略能够更有效地利用模型参数。VGG-16 虽然参数量最大，但由于缺乏残差连接等现代网络设计技巧，其分类精度反而最低。"
+            }
+          ]
+        },
+        {
+          "title": "3.3 数据增强实验",
+          "content": [
+            {
+              "type": "text",
+              "text": "为了研究数据增强对模型性能的影响，本文对比了三种数据增强策略：（1）无增强（Baseline）；（2）基础增强（随机裁剪 + 水平翻转）；（3）增强策略（基础增强 + 颜色扰动 + 随机擦除）。实验结果如表 3-3 所示。"
+            },
+            {
+              "type": "table",
+              "caption": "表 3-3 数据增强策略对比",
+              "headers": ["增强策略", "Top-1 准确率/%", "提升幅度/%"],
+              "rows": [
+                ["无增强（Baseline）", "93.1", "—"],
+                ["基础增强", "94.5", "+1.4"],
+                ["增强策略", "95.3", "+2.2"]
+              ]
+            },
+            {
+              "type": "text",
+              "text": "实验结果表明，数据增强能够显著提升模型的泛化能力。完整的增强策略相比无增强的基线提升了 2.2 个百分点，其中随机裁剪和水平翻转贡献了主要的提升（+1.4%），颜色扰动和随机擦除进一步带来了 0.8% 的增益。"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "第4章 总结与展望",
+      "sections": [
+        {
+          "title": "4.1 工作总结",
+          "content": [
+            {
+              "type": "text",
+              "text": "本文研究了基于深度学习的图像分类方法，主要完成了以下工作：（1）对比分析了 VGG-16、ResNet-50 和 EfficientNet-B0 在 CIFAR-10 数据集上的分类性能，验证了 EfficientNet 在参数效率方面的优势；（2）研究了数据增强策略对模型性能的影响，证明了合理的数据增强能够带来 2% 以上的精度提升；（3）探索了迁移学习在小样本场景下的应用，为实际工程部署提供了参考。"
+            }
+          ]
+        },
+        {
+          "title": "4.2 不足与展望",
+          "content": [
+            {
+              "type": "text",
+              "text": "本文的研究仍存在以下不足：（1）实验仅在 CIFAR-10 数据集上进行，未在更大规模的数据集（如 ImageNet）上验证结论的普适性；（2）未涉及 Vision Transformer 等新型网络结构的对比分析；（3）对模型压缩和部署优化的研究不够深入。未来的工作将围绕以上方向展开进一步研究。"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "references": [
+    "Krizhevsky A, Sutskever I, Hinton G E. ImageNet classification with deep convolutional neural networks[J]. Communications of the ACM, 2017, 60(6): 84-90.",
+    "He K, Zhang X, Ren S, et al. Deep residual learning for image recognition[C]//Proceedings of the IEEE Conference on Computer Vision and Pattern Recognition. 2016: 770-778.",
+    "Tan M, Le Q V. EfficientNet: rethinking model scaling for convolutional neural networks[C]//Proceedings of the 36th International Conference on Machine Learning. 2019: 6105-6114.",
+    "Simonyan K, Zisserman A. Very deep convolutional networks for large-scale image recognition[C]//International Conference on Learning Representations. 2015.",
+    "Dosovitskiy A, Beyer L, Kolesnikov A, et al. An image is worth 16x16 words: transformers for image recognition at scale[C]//International Conference on Learning Representations. 2021.",
+    "Shorten C, Khoshgoftaar T M. A survey on image data augmentation for deep learning[J]. Journal of Big Data, 2019, 6(1): 1-48.",
+    "Pan S J, Yang Q. A survey on transfer learning[J]. IEEE Transactions on Knowledge and Data Engineering, 2010, 22(10): 1345-1359.",
+    "周志华. 机器学习[M]. 北京: 清华大学出版社, 2016: 113-126."
+  ],
+  "acknowledgement": "在论文完成之际，我衷心感谢我的指导教师李教授在选题、研究方法和论文撰写过程中给予的悉心指导和耐心帮助。感谢实验室的各位同学在实验过程中提供的宝贵建议和技术支持。感谢我的家人一直以来的理解和支持。最后，感谢所有在学习和生活中给予我帮助的人。"
+}

@@ -1,0 +1,98 @@
+{
+  "name": "张三",
+  "phone": "138-0000-0000",
+  "email": "zhangsan@email.com",
+  "wechat": "zhangsan_dev",
+  "github": "github.com/zhangsan",
+  "sections": [
+    {
+      "title": "教育背景",
+      "type": "education",
+      "items": [
+        {
+          "school": "XX大学",
+          "major": "计算机科学与技术 | 本科",
+          "period": "2022.09 - 2026.06",
+          "details": "GPA：3.6/4.0（前15%）  |  相关课程：数据结构、操作系统、计算机网络、数据库原理、软件工程"
+        }
+      ]
+    },
+    {
+      "title": "实习经历",
+      "type": "experience",
+      "items": [
+        {
+          "company": "XX科技有限公司",
+          "title": "后端开发实习生",
+          "period": "2025.06 - 2025.09",
+          "bullets": [
+            "负责用户中心模块的接口重构，将原有单体接口拆分为微服务架构，引入 Redis 缓存，接口平均响应时间从 200ms 降至 50ms，QPS 提升 4 倍",
+            "设计并实现消息推送系统，基于 Kafka 消息队列支持 10 万+ 用户的实时通知，日均推送量 50 万条",
+            "编写单元测试和接口文档，代码覆盖率达 85%，获团队季度最佳新人奖"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "项目经历",
+      "type": "experience",
+      "items": [
+        {
+          "company": "图书管理系统",
+          "title": "后端开发（课程设计）",
+          "period": "2024.09 - 2024.12",
+          "bullets": [
+            "独立完成图书管理系统后端开发，使用 Spring Boot + MyBatis 设计并实现 6 个 RESTful API，涵盖借阅、归还、查询等核心功能",
+            "使用 MySQL 设计数据库，实现借阅记录管理、逾期提醒等功能，支持 500 并发用户",
+            "获课程设计评分 95/100（全班前 5%），被指导教师推荐为下一届课程助教"
+          ]
+        },
+        {
+          "company": "校园二手交易平台",
+          "title": "全栈开发（个人项目）",
+          "period": "2024.03 - 2024.06",
+          "bullets": [
+            "独立开发校园二手交易平台，前端使用 Vue 3 + Element Plus，后端使用 Node.js + Express",
+            "实现商品发布、搜索、收藏、聊天等功能，接入 WebSocket 实现实时消息，部署在阿里云 ECS",
+            "项目上线后服务校内 300+ 用户，累计发布商品 500+ 件，GitHub 获 80+ star"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "技能",
+      "type": "skills",
+      "items": [
+        {"category": "编程语言", "content": "Java（熟悉）、Python（熟悉）、Go（了解）、JavaScript（了解）"},
+        {"category": "框架工具", "content": "Spring Boot、MyBatis、Redis、MySQL、Kafka、Docker、Git、Linux"},
+        {"category": "外语能力", "content": "CET-6 520分，能够阅读英文技术文档"},
+        {"category": "证书", "content": "软件设计师（中级）"}
+      ]
+    },
+    {
+      "title": "荣誉奖项",
+      "type": "awards",
+      "items": [
+        "2024-2025 学年 校级一等奖学金",
+        "2024 全国大学生数学建模竞赛 省级一等奖",
+        "2023-2024 学年 优秀学生干部",
+        "2023 ACM程序设计竞赛 校级三等奖"
+      ]
+    },
+    {
+      "title": "校园经历",
+      "type": "experience",
+      "items": [
+        {
+          "company": "计算机学院学生会",
+          "title": "技术部部长",
+          "period": "2023.09 - 2024.06",
+          "bullets": [
+            "统筹组织学院首届编程马拉松活动，吸引 120 名学生参赛，获学院优秀活动奖",
+            "负责学生会公众号技术文章板块运营，撰写 12 篇技术分享文章，累计阅读量 5000+"
+          ]
+        }
+      ]
+    }
+  ]
+}
